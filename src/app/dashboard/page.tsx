@@ -240,7 +240,7 @@ export default function Dashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid md:grid-cols-4 gap-4 mb-8">
+        <div className="grid md:grid-cols-5 gap-4 mb-8">
           <Link href="/profile">
             <motion.div 
               initial={{ opacity: 0, y: 20 }} 
@@ -315,6 +315,26 @@ export default function Dashboard() {
                 <div>
                   <h3 className="font-bold text-amber-900">积分商城</h3>
                   <p className="text-amber-600 text-xs">兑换好物</p>
+                </div>
+              </div>
+            </motion.div>
+          </Link>
+
+          <Link href="/interview">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }} 
+              animate={{ opacity: 1, y: 0 }} 
+              transition={{ delay: 0.7 }}
+              whileHover={{ scale: 1.02 }}
+              className="p-4 rounded-3xl bg-white border-3 border-blue-100 shadow-md hover:border-blue-300 hover:shadow-lg cursor-pointer transition-all"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center text-2xl">
+                  💼
+                </div>
+                <div>
+                  <h3 className="font-bold text-amber-900">面试练习</h3>
+                  <p className="text-amber-600 text-xs">简历+JD对话</p>
                 </div>
               </div>
             </motion.div>
