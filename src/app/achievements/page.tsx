@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronLeft, Trophy, Lock, Star, Loader2, Zap } from 'lucide-react'
+import { ChevronLeft, Trophy, Lock, Star, Loader2, Zap, Dog } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
@@ -59,21 +59,21 @@ export default function Achievements() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
-        <Loader2 className="w-8 h-8 text-violet-500 animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-sky-100 to-white">
+        <Dog className="w-10 h-10 text-amber-500 animate-bounce" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-white">
-      <header className="bg-white border-b border-gray-100">
+    <div className="min-h-screen bg-gradient-to-b from-sky-100 via-white to-amber-50">
+      <header className="bg-white/80 backdrop-blur-sm shadow-sm">
         <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/dashboard" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
+          <Link href="/dashboard" className="flex items-center gap-2 text-amber-700 hover:text-amber-900 font-bold">
             <ChevronLeft className="w-5 h-5" />
-            <span>返回</span>
+            返回
           </Link>
-          <span className="text-lg font-bold text-gray-900">成就系统</span>
+          <span className="text-lg font-bold text-amber-900">成就系统 🏆</span>
           <div className="w-14" />
         </div>
       </header>
@@ -83,18 +83,18 @@ export default function Achievements() {
         <motion.div 
           initial={{ opacity: 0, y: 20 }} 
           animate={{ opacity: 1, y: 0 }} 
-          className="mb-8 p-6 rounded-3xl bg-gradient-to-br from-violet-50 via-purple-50 to-rose-50 border border-violet-200"
+          className="mb-8 p-6 rounded-3xl bg-white border-4 border-violet-200 shadow-lg"
         >
           <div className="flex items-center gap-5 mb-5">
-            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-amber-400 via-orange-400 to-rose-500 flex items-center justify-center text-4xl font-bold text-white shadow-xl">
+            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-amber-300 via-orange-400 to-rose-400 flex items-center justify-center text-4xl font-bold text-white shadow-xl">
               Lv.{stats.level}
             </div>
             <div className="flex-1">
-              <h2 className="text-2xl font-bold text-gray-900">{getLevelTitle(stats.level)}</h2>
-              <p className="text-gray-500">{stats.totalPoints} 积分</p>
+              <h2 className="text-2xl font-bold text-amber-900">{getLevelTitle(stats.level)}</h2>
+              <p className="text-amber-600 font-bold">{stats.totalPoints} 积分</p>
               <div className="flex items-center gap-2 mt-1">
                 <Zap className="w-4 h-4 text-amber-500" />
-                <span className="text-amber-600 text-sm">{unlockedCount}/{achievements.length} 成就</span>
+                <span className="text-amber-600 text-sm font-bold">{unlockedCount}/{achievements.length} 成就</span>
               </div>
             </div>
           </div>
@@ -102,15 +102,15 @@ export default function Achievements() {
           {/* Progress */}
           <div>
             <div className="flex justify-between text-sm mb-2">
-              <span className="text-gray-500">距离 Lv.{stats.level + 1}</span>
-              <span className="text-violet-600">{stats.nextLevelPoints - stats.totalPoints} 积分</span>
+              <span className="text-amber-600 font-bold">距离 Lv.{stats.level + 1}</span>
+              <span className="text-violet-600 font-bold">{stats.nextLevelPoints - stats.totalPoints} 积分</span>
             </div>
-            <div className="h-3 rounded-full bg-gray-200 overflow-hidden">
+            <div className="h-4 rounded-full bg-violet-100 overflow-hidden">
               <motion.div 
                 initial={{ width: 0 }}
                 animate={{ width: `${progressPercent}%` }}
                 transition={{ duration: 1, ease: 'easeOut' }}
-                className="h-full rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-rose-500"
+                className="h-full rounded-full bg-gradient-to-r from-violet-400 via-purple-400 to-rose-400"
               />
             </div>
           </div>
@@ -118,25 +118,24 @@ export default function Achievements() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-3 mb-8">
-          <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 text-center">
-            <p className="text-2xl font-bold text-gray-900">{stats.completedTasks}</p>
-            <p className="text-gray-500 text-xs mt-1">已完成</p>
+          <div className="p-4 rounded-2xl bg-white border-3 border-emerald-100 text-center">
+            <p className="text-2xl font-bold text-amber-900">{stats.completedTasks}</p>
+            <p className="text-amber-600 text-xs font-bold">已完成</p>
           </div>
-          <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 text-center">
-            <p className="text-2xl font-bold text-gray-900">{stats.pendingTasks}</p>
-            <p className="text-gray-500 text-xs mt-1">进行中</p>
+          <div className="p-4 rounded-2xl bg-white border-3 border-violet-100 text-center">
+            <p className="text-2xl font-bold text-amber-900">{stats.pendingTasks}</p>
+            <p className="text-amber-600 text-xs font-bold">进行中</p>
           </div>
-          <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 text-center">
-            <p className="text-2xl font-bold text-gray-900">{stats.plansCount}</p>
-            <p className="text-gray-500 text-xs mt-1">规划数</p>
+          <div className="p-4 rounded-2xl bg-white border-3 border-amber-100 text-center">
+            <p className="text-2xl font-bold text-amber-900">{stats.plansCount}</p>
+            <p className="text-amber-600 text-xs font-bold">规划数</p>
           </div>
         </div>
 
         {/* Achievements */}
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-amber-500" />
-            成就徽章
+          <h3 className="text-lg font-bold text-amber-900 mb-4 flex items-center gap-2">
+            🏆 成就徽章
           </h3>
           
           <div className="space-y-3">
@@ -146,27 +145,27 @@ export default function Achievements() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className={`p-4 rounded-2xl border transition-all ${
+                className={`p-4 rounded-3xl border-3 transition-all ${
                   achievement.unlocked 
-                    ? 'bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200' 
-                    : 'bg-gray-50 border-gray-100 opacity-60'
+                    ? 'bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200 shadow-md' 
+                    : 'bg-white border-amber-100 opacity-60'
                 }`}
               >
                 <div className="flex items-center gap-4">
                   <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-3xl ${
                     achievement.unlocked 
-                      ? 'bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg' 
-                      : 'bg-gray-200'
+                      ? 'bg-gradient-to-br from-amber-300 to-orange-400 shadow-lg' 
+                      : 'bg-amber-100'
                   }`}>
-                    {achievement.unlocked ? achievement.icon : <Lock className="w-6 h-6 text-gray-400" />}
+                    {achievement.unlocked ? achievement.icon : '🔒'}
                   </div>
                   <div className="flex-1">
-                    <h4 className={`font-semibold ${achievement.unlocked ? 'text-gray-900' : 'text-gray-500'}`}>
+                    <h4 className={`font-bold ${achievement.unlocked ? 'text-amber-900' : 'text-amber-400'}`}>
                       {achievement.title}
                     </h4>
-                    <p className="text-gray-500 text-sm">{achievement.description}</p>
+                    <p className="text-amber-600 text-sm">{achievement.description}</p>
                     {achievement.unlocked && achievement.earnedAt && (
-                      <p className="text-amber-600 text-xs mt-1 flex items-center gap-1">
+                      <p className="text-amber-500 text-xs mt-1 flex items-center gap-1">
                         <Star className="w-3 h-3" />
                         已获得 • {new Date(achievement.earnedAt).toLocaleDateString()}
                       </p>
