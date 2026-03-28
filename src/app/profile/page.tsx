@@ -98,31 +98,31 @@ export default function Profile() {
         return (
           <div className="space-y-5">
             <div>
-              <label className="block text-sm text-slate-400 mb-2">姓名</label>
+              <label className="block text-sm text-gray-600 mb-2">姓名</label>
               <input
                 type="text"
                 value={formData.name}
                 onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
                 placeholder="如何称呼你"
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
+                className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500"
               />
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-2">年龄</label>
+              <label className="block text-sm text-gray-600 mb-2">年龄</label>
               <input
                 type="number"
                 value={formData.age}
                 onChange={e => setFormData(prev => ({ ...prev, age: e.target.value }))}
                 placeholder="你的年龄"
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
+                className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500"
               />
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-2">学历</label>
+              <label className="block text-sm text-gray-600 mb-2">学历</label>
               <select
                 value={formData.education}
                 onChange={e => setFormData(prev => ({ ...prev, education: e.target.value }))}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-violet-500"
+                className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 focus:outline-none focus:border-violet-500"
               >
                 <option value="">选择学历</option>
                 <option value="高中">高中</option>
@@ -133,13 +133,13 @@ export default function Profile() {
               </select>
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-2">当前职业</label>
+              <label className="block text-sm text-gray-600 mb-2">当前职业</label>
               <input
                 type="text"
                 value={formData.occupation}
                 onChange={e => setFormData(prev => ({ ...prev, occupation: e.target.value }))}
                 placeholder="例如：产品经理"
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
+                className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500"
               />
             </div>
           </div>
@@ -148,24 +148,24 @@ export default function Profile() {
         return (
           <div className="space-y-5">
             <div>
-              <label className="block text-sm text-slate-400 mb-2">当前工作内容</label>
+              <label className="block text-sm text-gray-600 mb-2">当前工作内容</label>
               <textarea
                 value={formData.currentJob}
                 onChange={e => setFormData(prev => ({ ...prev, currentJob: e.target.value }))}
                 placeholder="描述你的主要工作职责"
                 rows={3}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500 resize-none"
               />
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-3">技能特长</label>
+              <label className="block text-sm text-gray-600 mb-3">技能特长</label>
               <div className="flex flex-wrap gap-2 mb-3">
                 {skillOptions.map(skill => (
                   <button
                     key={skill}
                     onClick={() => toggleArrayItem('skills', skill)}
                     className={`px-3 py-1.5 rounded-full text-sm transition-all ${
-                      formData.skills.includes(skill) ? 'bg-violet-500 text-white' : 'bg-white/5 text-slate-400 hover:bg-white/10'
+                      formData.skills.includes(skill) ? 'bg-violet-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                     }`}
                   >
                     {skill}
@@ -178,26 +178,26 @@ export default function Profile() {
                   value={customSkill}
                   onChange={e => setCustomSkill(e.target.value)}
                   placeholder="添加其他技能"
-                  className="flex-1 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 text-sm"
+                  className="flex-1 px-4 py-2 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500 text-sm"
                   onKeyDown={e => e.key === 'Enter' && addCustomSkill()}
                 />
-                <button onClick={addCustomSkill} className="px-4 py-2 rounded-xl bg-violet-500/20 text-violet-400 text-sm hover:bg-violet-500/30">
+                <button onClick={addCustomSkill} className="px-4 py-2 rounded-xl bg-violet-100 text-violet-600 text-sm hover:bg-violet-200">
                   添加
                 </button>
               </div>
               {formData.skills.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-3">
                   {formData.skills.map(skill => (
-                    <span key={skill} className="px-2 py-1 rounded-full bg-violet-500/20 text-violet-300 text-xs flex items-center gap-1">
+                    <span key={skill} className="px-2 py-1 rounded-full bg-violet-100 text-violet-700 text-xs flex items-center gap-1">
                       {skill}
-                      <button onClick={() => toggleArrayItem('skills', skill)} className="hover:text-white">×</button>
+                      <button onClick={() => toggleArrayItem('skills', skill)} className="hover:text-gray-900">×</button>
                     </span>
                   ))}
                 </div>
               )}
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-3">工作满意度: {formData.jobSatisfaction}/10</label>
+              <label className="block text-sm text-gray-600 mb-3">工作满意度: {formData.jobSatisfaction}/10</label>
               <input
                 type="range"
                 min="1"
@@ -212,14 +212,14 @@ export default function Profile() {
       case 2:
         return (
           <div>
-            <label className="block text-sm text-slate-400 mb-3">感兴趣的领域（多选）</label>
+            <label className="block text-sm text-gray-600 mb-3">感兴趣的领域（多选）</label>
             <div className="flex flex-wrap gap-2">
               {interestOptions.map(interest => (
                 <button
                   key={interest}
                   onClick={() => toggleArrayItem('interests', interest)}
                   className={`px-4 py-2 rounded-full text-sm transition-all ${
-                    formData.interests.includes(interest) ? 'bg-rose-500 text-white' : 'bg-white/5 text-slate-400 hover:bg-white/10'
+                    formData.interests.includes(interest) ? 'bg-rose-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                   }`}
                 >
                   {interest}
@@ -231,7 +231,7 @@ export default function Profile() {
       case 3:
         return (
           <div>
-            <label className="block text-sm text-slate-400 mb-3">工作中最看重什么？（选择最重要的 1-3 个）</label>
+            <label className="block text-sm text-gray-600 mb-3">工作中最看重什么？（选择最重要的 1-3 个）</label>
             <div className="flex flex-wrap gap-2">
               {valueOptions.map(value => (
                 <button
@@ -242,7 +242,7 @@ export default function Profile() {
                     }
                   }}
                   className={`px-4 py-2 rounded-full text-sm transition-all ${
-                    formData.values.includes(value) ? 'bg-amber-500 text-white' : formData.values.length >= 3 ? 'bg-white/5 text-slate-600 cursor-not-allowed' : 'bg-white/5 text-slate-400 hover:bg-white/10'
+                    formData.values.includes(value) ? 'bg-amber-500 text-white' : formData.values.length >= 3 ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                   }`}
                 >
                   {value}
@@ -255,23 +255,23 @@ export default function Profile() {
         return (
           <div className="space-y-5">
             <div>
-              <label className="block text-sm text-slate-400 mb-2">职业/人生目标</label>
+              <label className="block text-sm text-gray-600 mb-2">职业/人生目标</label>
               <textarea
                 value={formData.careerGoals}
                 onChange={e => setFormData(prev => ({ ...prev, careerGoals: e.target.value }))}
                 placeholder="你未来几年想要达成什么？"
                 rows={3}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500 resize-none"
               />
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-2">目前的担忧/焦虑</label>
+              <label className="block text-sm text-gray-600 mb-2">目前的担忧/焦虑</label>
               <textarea
                 value={formData.concerns}
                 onChange={e => setFormData(prev => ({ ...prev, concerns: e.target.value }))}
                 placeholder="是什么让你感到困惑或担心？"
                 rows={3}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500 resize-none"
               />
             </div>
           </div>
@@ -280,55 +280,51 @@ export default function Profile() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f]">
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-violet-600/10 rounded-full blur-[100px]" />
-      </div>
-
-      <header className="relative z-10 bg-[#0a0a0f]/80 backdrop-blur-lg border-b border-white/5">
+    <div className="min-h-screen bg-white">
+      <header className="bg-white border-b border-gray-100">
         <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
-          <button onClick={() => router.push('/dashboard')} className="flex items-center gap-2 text-slate-400 hover:text-white">
+          <button onClick={() => router.push('/dashboard')} className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
             <ChevronRight className="w-5 h-5 rotate-180" />
             <span>返回</span>
           </button>
-          <span className="text-lg font-bold text-white">完善资料</span>
+          <span className="text-lg font-bold text-gray-900">完善资料</span>
           <div className="w-16" />
         </div>
       </header>
 
-      <div className="relative z-10 max-w-2xl mx-auto px-4 py-8">
+      <div className="max-w-2xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
           {steps.map((step, i) => (
             <div key={i} className="flex items-center">
               <div className={`flex items-center justify-center w-8 h-8 rounded-full text-xs font-medium ${
-                i < currentStep ? 'bg-emerald-500 text-white' : i === currentStep ? 'bg-violet-500 text-white' : 'bg-white/10 text-slate-500'
+                i < currentStep ? 'bg-emerald-500 text-white' : i === currentStep ? 'bg-violet-500 text-white' : 'bg-gray-100 text-gray-500'
               }`}>
                 {i < currentStep ? <Check className="w-4 h-4" /> : i + 1}
               </div>
-              {i < steps.length - 1 && <div className={`w-8 h-0.5 mx-1 ${i < currentStep ? 'bg-emerald-500' : 'bg-white/10'}`} />}
+              {i < steps.length - 1 && <div className={`w-8 h-0.5 mx-1 ${i < currentStep ? 'bg-emerald-500' : 'bg-gray-200'}`} />}
             </div>
           ))}
         </div>
 
         <motion.div key={currentStep} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="mb-8">
-          <h1 className="text-2xl font-bold text-white mb-2">{steps[currentStep].title}</h1>
-          <p className="text-slate-400">{steps[currentStep].desc}</p>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">{steps[currentStep].title}</h1>
+          <p className="text-gray-500">{steps[currentStep].desc}</p>
         </motion.div>
 
-        <motion.div key={`form-${currentStep}`} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 mb-6">
+        <motion.div key={`form-${currentStep}`} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="p-6 rounded-2xl bg-gray-50 border border-gray-100 mb-6">
           {renderStep()}
         </motion.div>
 
         <div className="flex gap-4">
           {currentStep > 0 && (
-            <button onClick={handleBack} className="flex-1 py-3 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10">
+            <button onClick={handleBack} className="flex-1 py-3 rounded-xl bg-gray-100 text-gray-700 font-medium hover:bg-gray-200">
               上一步
             </button>
           )}
           <button
             onClick={handleNext}
             disabled={loading}
-            className="flex-1 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-rose-600 text-white font-medium hover:shadow-lg hover:shadow-purple-500/25 transition-all flex items-center justify-center gap-2"
+            className="flex-1 py-3 rounded-xl bg-gray-900 text-white font-medium hover:bg-gray-800 transition-all flex items-center justify-center gap-2"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : currentStep === steps.length - 1 ? <Sparkles className="w-5 h-5" /> : null}
             {loading ? '生成中...' : currentStep === steps.length - 1 ? '完成并生成规划' : '下一步'}

@@ -57,40 +57,35 @@ export default function Mall() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f]">
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-amber-600/10 rounded-full blur-[100px]" />
-        <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-violet-600/10 rounded-full blur-[80px]" />
-      </div>
-
-      <header className="relative z-10 bg-[#0a0a0f]/80 backdrop-blur-lg border-b border-white/5">
+    <div className="min-h-screen bg-white">
+      <header className="bg-white border-b border-gray-100">
         <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/dashboard" className="flex items-center gap-2 text-slate-400 hover:text-white">
+          <Link href="/dashboard" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
             <ChevronLeft className="w-5 h-5" />
             <span>返回</span>
           </Link>
-          <span className="text-lg font-bold text-white">积分商城</span>
+          <span className="text-lg font-bold text-gray-900">积分商城</span>
           <div className="w-14" />
         </div>
       </header>
 
-      <div className="relative z-10 max-w-2xl mx-auto px-4 py-6">
+      <div className="max-w-2xl mx-auto px-4 py-6">
         {/* Points Balance */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} 
           animate={{ opacity: 1, y: 0 }} 
-          className="mb-6 p-6 rounded-3xl bg-gradient-to-br from-amber-500/20 via-orange-500/15 to-rose-500/20 border border-amber-500/20"
+          className="mb-6 p-6 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 border border-amber-200"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-slate-400 text-sm">可用积分</p>
-              <p className="text-5xl font-bold text-white">{points}</p>
+              <p className="text-gray-500 text-sm">可用积分</p>
+              <p className="text-5xl font-bold text-gray-900">{points}</p>
             </div>
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg shadow-amber-500/25">
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg">
               ⭐
             </div>
           </div>
-          <p className="text-slate-400 text-sm mt-4">
+          <p className="text-gray-500 text-sm mt-4">
             完成任务获得积分，积分可兑换各种好物
           </p>
         </motion.div>
@@ -103,8 +98,8 @@ export default function Mall() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-5 py-2.5 rounded-full text-sm whitespace-nowrap transition-all flex items-center gap-2 ${
                 selectedCategory === cat.id 
-                  ? 'bg-violet-500 text-white shadow-lg shadow-violet-500/25' 
-                  : 'bg-white/5 text-slate-400 hover:bg-white/10'
+                  ? 'bg-gray-900 text-white shadow-lg' 
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
             >
               <cat.icon className="w-4 h-4" />
@@ -121,18 +116,18 @@ export default function Mall() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
-              className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-amber-500/30 transition-all"
+              className="p-5 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-lg transition-all"
             >
               <div className="text-5xl mb-4 text-center">{product.icon}</div>
-              <h3 className="text-white font-semibold text-center">{product.name}</h3>
-              <p className="text-slate-500 text-xs text-center mt-1">{product.description}</p>
+              <h3 className="text-gray-900 font-semibold text-center">{product.name}</h3>
+              <p className="text-gray-500 text-xs text-center mt-1">{product.description}</p>
               <button
                 onClick={() => handleExchange(product)}
                 disabled={exchanging === product.id || points < product.price}
                 className={`w-full mt-4 py-2.5 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 ${
                   points >= product.price
-                    ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:shadow-lg hover:shadow-amber-500/25'
-                    : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                    ? 'bg-gray-900 text-white hover:bg-gray-800'
+                    : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                 }`}
               >
                 {exchanging === product.id ? (
@@ -155,7 +150,7 @@ export default function Mall() {
               initial={{ opacity: 0, y: 50, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 50, scale: 0.9 }}
-              className="fixed bottom-8 left-1/2 -translate-x-1/2 px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-medium shadow-xl flex items-center gap-2"
+              className="fixed bottom-8 left-1/2 -translate-x-1/2 px-6 py-4 rounded-2xl bg-gray-900 text-white font-medium shadow-xl flex items-center gap-2"
             >
               <CheckCircle className="w-5 h-5" />
               兑换成功！{success} 已发放
